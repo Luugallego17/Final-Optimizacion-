@@ -1,3 +1,46 @@
+# 💰 Optimizador de Sueldos
+
+Aplicación web que calcula la **distribución óptima de un sueldo** entre gastos fijos, gastos variables, inversiones y ahorro, usando dos modelos de optimización matemática.
+
+> Proyecto de la materia **Optimización** — Universidad Católica Boliviana "San Pablo" · I/2026
+
+---
+
+## 📋 ¿Qué hace?
+
+Dado un sueldo y las categorías de gasto del usuario, el optimizador reparte el dinero de la mejor forma posible respetando restricciones (montos mínimos y máximos, ahorro mínimo, inversiones activables). Ofrece **dos enfoques matemáticos** que se pueden comparar:
+
+- **Modelo LP (Programación Lineal):** maximiza la cobertura de cada categoría ponderada por su importancia, respetando restricciones duras. Se resuelve con GLPK o HiGHS a través de Pyomo.
+- **Modelo NLP (Programación No Lineal):** maximiza una función de **utilidad marginal decreciente** `ln(x+1)`, que refleja que los primeros bolivianos asignados a una categoría valen más que los últimos. Se resuelve con SciPy (SLSQP).
+
+Ambos modelos garantizan un ahorro mínimo (configurable como % del sueldo) y permiten activar o desactivar inversiones.
+
+---
+
+## 🛠️ Tecnologías
+
+- **Python 3.13**
+- **FastAPI** + **Uvicorn** — API REST y servidor web
+- **Pyomo** — modelado del problema LP
+- **GLPK / HiGHS (highspy)** — solvers de programación lineal
+- **SciPy** — optimización no lineal (SLSQP)
+- **NumPy** — cálculo numérico
+- Frontend en **HTML** + JavaScript (interfaz web integrada)
+
+---
+
+## 🚀 Instalación y uso
+
+**1. Clona el repositorio**
+```bash
+git clone https://github.com/Luugallego17/optimizador_sueldos.git
+cd optimizador_sueldos/salary_optimizer
+```
+
+**2. Instala las dependencias**
+```bash
+pip install -r requirements.txt
+```
 La documentación interactiva de la API está disponible en `http://localhost:8000/docs`.
 
 ---
@@ -49,3 +92,11 @@ El resultado incluye la distribución óptima por categoría, el porcentaje de a
 Estudiante de Ingeniería en Inteligencia Artificial · UCB Santa Cruz
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/luna-saleth-gallego-mart%C3%ADnez-a951a9344/)
+
+
+**3. Ejecuta la aplicación**
+```bash
+python run.py
+```
+
+**4. Abre en tu navegador**
